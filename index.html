@@ -125,6 +125,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--c);box-shadow:0 0 0 1.5px var(--sub)}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:auto}
 #cmp{min-height:44px;font-size:16px;box-shadow:0 4px 0 var(--line)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px 8px;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.vsc{display:grid;text-align:center}
+.vsc small,.vsc span{font-size:13px;color:var(--sub)}
+.vsc b{font:400 28px/1.1 var(--f-d)}
+.vsx{font:400 18px var(--f-d);color:var(--sub)}
+#vsV{grid-column:1/-1;margin:0;text-align:center;font:400 20px var(--f-d)}
+.vs[data-w="1"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.vs[data-w="1"] .me b,.vs[data-w="1"] #vsV{color:var(--teal)}
 .look{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
 .look>span{flex:1 1 160px}
 .vbtns{display:flex;gap:8px}
@@ -227,6 +235,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
     </div>
     <div id="result" aria-live="polite">
       <div class="score"><b id="rAcc">0%</b><span class="badge" id="rNew" hidden></span></div>
+      <div class="vs" id="vs" hidden>
+        <div class="vsc"><small data-i="vsFriend"></small><b id="vsF"></b><span id="vsFt"></span></div>
+        <div class="vsx">VS</div>
+        <div class="vsc me"><small data-i="vsMe"></small><b id="vsM"></b><span id="vsMt"></span></div>
+        <p id="vsV"></p>
+      </div>
       <div class="stats">
         <div><small data-i="rTime"></small><span id="rTime">–</span></div>
         <div><small data-i="rFill"></small><span id="sFill">–</span></div>
@@ -431,7 +445,7 @@ ko:{title:'바나나피카소',tag:'보고, 돌리고, 똑같이 칠하기',hero
   newBest:'새 기록!',friend:'친구의 결과',rTime:'걸린 시간',rFill:'반점 채움',rOut:'밖으로 칠함',keyOk:'맞게 칠함',keyMiss:'놓친 곳',keyOut:'밖으로 칠함',
   viewHelp:'끌어서 돌리기 · 두 손가락이나 오른쪽 끌기로 옮기기',zin:'확대',zout:'축소',cmpMine:'내 그림 보기',cmpTheirs:'친구 그림 보기',cmpGrade:'채점 결과 보기',
   msg:['완벽해요! 100% 달성','거의 완벽해요. 청록색 놓친 곳만 채우면 100%예요.','좋아요. 바나나를 돌려 뒷면 반점도 찾아보세요.','반점을 꼼꼼히, 밖으로 넘치지 않게 칠해 보세요.'],
-  sharedMsg:'친구가 칠한 바나나예요. 같은 바나나로 도전해 보세요!',again:'다시하기',tryIt:'같은 바나나 도전하기',toTitle:'타이틀로',
+  sharedMsg:'친구가 칠한 바나나예요. 같은 바나나로 도전해 보세요!',again:'다시하기',retry:'한 번 더 도전',vsFriend:'친구',vsMe:'나',win:'친구를 이겼어요!',lose:'아쉽게 졌어요. 한 번 더?',tie:'무승부예요!',shareWin:(a,f,n,t)=>`바나나피카소에서 친구 기록 ${f}%를 넘어 ${a}% 달성! (${n} · ${t}) 너도 도전해 볼래?`,tryIt:'같은 바나나 도전하기',toTitle:'타이틀로',
   share:'결과 공유하기',shareX:'X에 올리기',copy:'링크 복사',more:'다른 앱',copied:'링크를 복사했어요',copyFail:'아래 링크를 길게 눌러 복사해 주세요',badLink:'공유 링크를 열지 못했어요',
   shareText:(a,n,t)=>`바나나피카소에서 반점 정확도 ${a}%! (${n} · ${t}) 같은 바나나로 도전해 볼래?`,
   cfT:'그만하고 타이틀로 갈까요?',cfP:'지금까지 칠한 그림은 사라져요.',cfNo:'계속하기',cfYes:'타이틀로',u:['초','분 ']},
@@ -445,7 +459,7 @@ en:{title:'Banana Picasso',tag:'Look, spin, paint it the same',heroAria:'A slowl
   newBest:'New best!',friend:"Friend's result",rTime:'Time',rFill:'Spots filled',rOut:'Outside',keyOk:'Correct',keyMiss:'Missed',keyOut:'Outside',
   viewHelp:'Drag to spin · two fingers or right-drag to move',zin:'Zoom in',zout:'Zoom out',cmpMine:'Show my painting',cmpTheirs:'Show their painting',cmpGrade:'Show grading',
   msg:['Perfect! 100%!','So close. Fill the teal spots you missed for 100%.','Nice. Spin the banana and look for spots on the back.','Paint the spots carefully and stay inside the lines.'],
-  sharedMsg:'This is how your friend painted it. Try the same banana!',again:'Play again',tryIt:'Try this banana',toTitle:'Title',
+  sharedMsg:'This is how your friend painted it. Try the same banana!',again:'Play again',retry:'Try again',vsFriend:'Friend',vsMe:'Me',win:'You beat your friend!',lose:'So close. One more try?',tie:"It's a tie!",shareWin:(a,f,n,t)=>`I beat my friend's ${f}% with ${a}% on Banana Picasso! (${n} · ${t}) Your turn!`,tryIt:'Try this banana',toTitle:'Title',
   share:'Share your result',shareX:'Post on X',copy:'Copy link',more:'More',copied:'Link copied',copyFail:'Press and hold the link below to copy it',badLink:"Couldn't open the shared link",
   shareText:(a,n,t)=>`I got ${a}% on Banana Picasso! (${n} · ${t}) Can you beat me on the same banana?`,
   cfT:'Leave this game?',cfP:'Your painting will be lost.',cfNo:'Keep playing',cfYes:'Leave',u:['s','m ']},
@@ -459,7 +473,7 @@ ja:{title:'バナナピカソ',tag:'見て、回して、そっくりに塗ろ�
   newBest:'自己ベスト!',friend:'友だちの結果',rTime:'タイム',rFill:'斑点の塗り',rOut:'はみ出し',keyOk:'正解',keyMiss:'塗り残し',keyOut:'はみ出し',
   viewHelp:'ドラッグで回転・2本指か右ドラッグで移動',zin:'拡大',zout:'縮小',cmpMine:'自分の絵を見る',cmpTheirs:'友だちの絵を見る',cmpGrade:'採点結果を見る',
   msg:['パーフェクト!100%達成','あと少し。青緑の塗り残しを埋めれば100%。','いいね。バナナを回して裏の斑点も探そう。','斑点をていねいに、はみ出さないように塗ろう。'],
-  sharedMsg:'友だちが塗ったバナナです。同じバナナに挑戦しよう!',again:'もう一回',tryIt:'同じバナナに挑戦',toTitle:'タイトルへ',
+  sharedMsg:'友だちが塗ったバナナです。同じバナナに挑戦しよう!',again:'もう一回',retry:'もう一度挑戦',vsFriend:'友だち',vsMe:'わたし',win:'友だちに勝った!',lose:'惜しい!もう一回?',tie:'引き分け!',shareWin:(a,f,n,t)=>`バナナピカソで友だちの${f}%を超えて${a}%!(${n}・${t})次はあなたの番!`,tryIt:'同じバナナに挑戦',toTitle:'タイトルへ',
   share:'結果をシェア',shareX:'Xでポスト',copy:'リンクをコピー',more:'ほかのアプリ',copied:'リンクをコピーしました',copyFail:'下のリンクを長押ししてコピーしてください',badLink:'シェアリンクを開けませんでした',
   shareText:(a,n,t)=>`バナナピカソで正確さ${a}%!(${n}・${t})同じバナナで挑戦してみて!`,
   cfT:'タイトルに戻りますか?',cfP:'塗った絵は消えます。',cfNo:'続ける',cfYes:'タイトルへ',u:['秒','分']},
@@ -473,7 +487,7 @@ zh:{title:'香蕉毕加索',tag:'看一看、转一转、照着涂',heroAria:'�
   newBest:'新纪录!',friend:'好友的结果',rTime:'用时',rFill:'斑点覆盖',rOut:'涂出界',keyOk:'正确',keyMiss:'漏涂',keyOut:'涂出界',
   viewHelp:'拖动旋转 · 双指或右键拖动来移动',zin:'放大',zout:'缩小',cmpMine:'看我的作品',cmpTheirs:'看好友的作品',cmpGrade:'看评分结果',
   msg:['完美!达成 100%','差一点!补上青色的漏涂处就是 100%。','不错。转动香蕉,找找背面的斑点。','仔细涂斑点,别涂到外面。'],
-  sharedMsg:'这是好友涂的香蕉。用同一根香蕉来挑战吧!',again:'再来一次',tryIt:'挑战同一根香蕉',toTitle:'返回标题',
+  sharedMsg:'这是好友涂的香蕉。用同一根香蕉来挑战吧!',again:'再来一次',retry:'再挑战一次',vsFriend:'好友',vsMe:'我',win:'你赢了好友!',lose:'差一点!再来一次?',tie:'平局!',shareWin:(a,f,n,t)=>`我在香蕉毕加索以 ${a}% 超过了好友的 ${f}%!(${n} · ${t})轮到你了!`,tryIt:'挑战同一根香蕉',toTitle:'返回标题',
   share:'分享结果',shareX:'发到 X',copy:'复制链接',more:'其他应用',copied:'链接已复制',copyFail:'请长按下方链接进行复制',badLink:'无法打开分享链接',
   shareText:(a,n,t)=>`我在香蕉毕加索拿到了 ${a}% 的准确度!(${n} · ${t})用同一根香蕉来挑战吧!`,
   cfT:'要返回标题吗?',cfP:'已涂的内容会丢失。',cfNo:'继续',cfYes:'返回标题',u:['秒','分']}};
@@ -576,7 +590,9 @@ $('sLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.lang=
 $('gBack').onclick=()=>{if(S.t0!=null&&!S.done){$('confirm').hidden=false;$('cfNo').focus()}else{clearShare();show('title')}};
 $('cfNo').onclick=()=>$('confirm').hidden=true;
 $('cfYes').onclick=()=>show('title');
-$('again').onclick=()=>{if(S.shared){const {seed,lv}=S;clearShare();reset(seed,lv)}else reset(rnd(),cfg.lv);requestAnimationFrame(resize)};
+// 친구 결과에서 도전하면 친구 점수를 기억해 두었다가 비교
+$('again').onclick=()=>{if(S.shared){const {seed,lv,res}=S;clearShare();reset(seed,lv);S.rival={acc:res.acc,ms:res.ms}}else if(S.rival){const {seed,lv,rival}=S;reset(seed,lv);S.rival=rival}else reset(rnd(),cfg.lv);requestAnimationFrame(resize)};
+const beat=()=>{const r=S.res,R=S.rival;return r.acc>R.acc||(r.acc===R.acc&&r.ms<R.ms)?1:(r.acc===R.acc&&Math.round(r.ms/10)===Math.round(R.ms/10))?0:-1};
 $('toTitle').onclick=()=>{clearShare();show('title')};
 
 // 칠하기
@@ -691,7 +707,9 @@ function resultText(){
   $('rNew').hidden=!(r.nb||S.shared);$('rNew').textContent=T(S.shared?'friend':'newBest');
   $('cmp').textContent=showCmp?T(S.shared?'cmpTheirs':'cmpMine'):T('cmpGrade');
   $('rMsg').textContent=S.shared?T('sharedMsg'):T('msg')[r.acc>=100?0:r.acc>=90?1:r.acc>=70?2:3];
-  $('again').textContent=T(S.shared?'tryIt':'again');
+  $('again').textContent=T(S.shared?'tryIt':S.rival?'retry':'again');
+  const R=S.rival,vs=$('vs');vs.hidden=!R||S.shared;
+  if(R&&!S.shared){const w=beat();vs.dataset.w=w;$('vsF').textContent=R.acc.toFixed(1)+'%';$('vsFt').textContent=fmt(R.ms);$('vsM').textContent=r.acc.toFixed(1)+'%';$('vsMt').textContent=fmt(r.ms);$('vsV').textContent=T(w>0?'win':w<0?'lose':'tie')}
   $('shareBox').hidden=S.shared;if(S.url)shareLinks();
 }
 
@@ -725,7 +743,7 @@ async function openShared(str){
   S.res={acc:v.getUint16(6)/10,ms:S.tEnd,fill:v.getUint16(12)/10,out:v.getUint16(14)/10,nb:false};
   show('game');finish();
 }
-const shareText=()=>T('shareText')(S.res.acc.toFixed(1),lvName(S.lv),fmt(S.res.ms));
+const shareText=()=>S.rival&&beat()>0?T('shareWin')(S.res.acc.toFixed(1),S.rival.acc.toFixed(1),lvName(S.lv),fmt(S.res.ms)):T('shareText')(S.res.acc.toFixed(1),lvName(S.lv),fmt(S.res.ms));
 function shareLinks(){$('shX').href='https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(S.url);$('shMore').hidden=!navigator.share}
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
 async function copyText(s){
