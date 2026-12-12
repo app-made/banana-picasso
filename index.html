@@ -12,7 +12,20 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>바나나피카소</title>
-<meta name="claude:search" content="바나나피카소는 3D 바나나의 갈색 반점을 보고 반점 없는 바나나를 360도 돌려 가며 손가락이나 마우스 붓으로 똑같이 칠하는 게임. 타이틀에서 게임 시작, 설정, 종료를 고르고, 반점은 매번 무작위로 생기며 개수는 알려 주지 않는다. 제출하면 정확도와 걸린 시간이 나오고 다시하기와 타이틀로 버튼이 뜬다. 바나나 노랑과 초콜릿 갈색의 말랑한 입체 버튼 화면. 따라 칠하기, 색칠 게임, 관찰력 게임.">
+<meta name="description" content="3D 바나나의 반점을 보고 360도 돌려 가며 똑같이 칠하는 게임. Look at a 3D banana's spots and paint them the same.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바나나피카소 · Banana Picasso">
+<meta property="og:title" content="바나나피카소 · Banana Picasso">
+<meta property="og:description" content="반점을 보고, 돌리고, 똑같이 칠하기! 친구의 결과를 보고 같은 바나나에 도전해 보세요.">
+<meta property="og:url" content="https://app-made.github.io/banana-picasso/">
+<meta property="og:image" content="https://app-made.github.io/banana-picasso/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="바나나피카소 · Banana Picasso">
+<meta name="twitter:description" content="반점을 보고, 돌리고, 똑같이 칠하기!">
+<meta name="twitter:image" content="https://app-made.github.io/banana-picasso/og.png">
+<meta name="claude:search" content="바나나피카소는 3D 바나나의 갈색 반점을 보고 반점 없는 바나나를 360도 돌려 가며 손가락이나 마우스 붓으로 똑같이 칠하는 게임. 타이틀에서 게임 시작, 설정, 종료를 고르고, 반점은 매번 무작위로 생기며 개수는 알려 주지 않는다. 제출하면 정확도와 걸린 시간이 나오고 다시하기와 타이틀로 버튼이 뜬다. 붓과 지우개 굵기를 슬라이더로 조절하고, 결과를 X에 올리거나 링크로 공유하면 친구가 같은 바나나와 그림을 보고 도전할 수 있다. 한국어, 영어, 일본어, 중국어 지원. 바나나 노랑과 초콜릿 갈색의 말랑한 입체 버튼 화면. 따라 칠하기, 색칠 게임, 관찰력 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -49,6 +62,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .hero canvas{display:block;width:100%;height:100%}
 .menu{display:grid;gap:14px;width:min(340px,100%)}
 .best{font-size:14px;color:var(--sub);text-align:center;min-height:21px}
+#title h1 span{display:block}
 
 /* 설정, 종료 */
 .page{background:var(--sun);overflow:auto}
@@ -77,29 +91,25 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .pane{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 100% at 50% 20%,#4f321b,#1f1209);border:3px solid #0e0804}
 .pane canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .ref{grid-area:ref}.paint{grid-area:paint}
-#cvL{cursor:grab}#cvR{cursor:none}
+#cvL,#cvR{cursor:grab}
 .chip{position:absolute;top:10px;left:10px;background:rgba(14,8,4,.62);color:var(--on-choco);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;pointer-events:none}
 .paint .chip{background:var(--btn);color:var(--on-btn)}
-.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:var(--cream);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;pointer-events:none;width:max-content;max-width:calc(100% - 24px);text-align:center;transition:opacity .3s}
-.views{position:absolute;right:8px;top:8px;display:flex;gap:8px}
-.views button{width:46px;height:46px;border-radius:15px;border:2px solid #0e0804;background:rgba(251,238,212,.92);color:#3a2212;display:grid;place-items:center;box-shadow:0 3px 0 #0e0804}
-.views button:active{transform:translateY(3px);box-shadow:none}
+.hint{margin:6px 12px 0;text-align:center;font-size:13px;line-height:1.4;opacity:.78}
 #ring{position:absolute;left:0;top:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.65),inset 0 0 0 1.5px rgba(0,0,0,.35);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .15s}
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px;max-width:620px;width:100%;margin:0 auto}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;max-width:620px;width:100%;margin:0 auto}
 .tool{display:grid;place-items:center;gap:3px;min-height:64px;border:3px solid #0e0804;border-radius:18px;background:var(--choco2);color:var(--on-choco);box-shadow:0 5px 0 #0e0804;font:700 14px var(--f-b);transition:transform .12s,box-shadow .12s}
 .tool:active{transform:translateY(4px);box-shadow:0 1px 0 #0e0804}
 .tool[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
 .tool:disabled{opacity:.4}
 .dot{display:block;border-radius:50%;background:currentColor}
-.scrub{display:none;align-items:center;gap:10px;padding:10px 14px 0;font-size:13px;font-weight:700}
-.scrub input{flex:1;height:44px;accent-color:#ffd23f}
-.scrub input::-webkit-slider-thumb{width:30px;height:30px}
-.narrow .scrub{display:flex}
-.done .scrub{display:none!important}
+.sizes{display:flex;align-items:center;gap:12px;padding:4px 16px 0;max-width:620px;width:100%;margin:0 auto;font-size:14px;font-weight:700}
+.sizes label{flex:none;min-width:5.5em}
+.sizes input{flex:1;height:44px;accent-color:#ffd23f;cursor:pointer}
+.dotw{width:38px;height:38px;flex:none;display:grid;place-items:center}
 
 /* 결과 */
 #result{grid-area:res;display:none;flex-direction:column;gap:12px;background:var(--cream);color:var(--ink);border:3px solid #0e0804;border-radius:22px;padding:18px;overflow:auto}
-.done .ref,.done .tools,.done .views,.done #submit,.done .hint{display:none}
+.done .ref,.done .tools,.done .sizes,.done #front,.done #submit,.done .hint{display:none}
 .done .stage{grid-template-areas:"res paint"}
 .done #result{display:flex}
 .done #cvR{cursor:grab}
@@ -115,6 +125,21 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--c);box-shadow:0 0 0 1.5px var(--sub)}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:auto}
 #cmp{min-height:44px;font-size:16px;box-shadow:0 4px 0 var(--line)}
+.look{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.look>span{flex:1 1 160px}
+.vbtns{display:flex;gap:8px}
+.vbtns button{width:44px;height:44px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);display:grid;place-items:center;padding:0}
+.vbtns button:active{transform:translateY(2px)}
+.share{display:grid;gap:8px;border-top:2px dashed color-mix(in srgb,var(--line) 35%,transparent);padding-top:12px}
+.share h3{margin:0;font:400 18px var(--f-d)}
+.shb{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.shb .btn{min-height:48px;font-size:17px;padding:0 12px;box-shadow:0 4px 0 var(--line);text-decoration:none}
+.btn.x{background:#111;color:#fff}
+#shUrl{width:100%;font:13px var(--f-b);padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:#222}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--choco2);color:var(--on-choco);border:2px solid #0e0804;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.four button{font:700 16px var(--f-b)}
 
 /* 확인 창 */
 .dim{position:fixed;inset:0;background:rgba(14,8,4,.6);display:grid;place-items:center;padding:20px;z-index:5}
@@ -124,10 +149,11 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 @media (max-width:699px),(max-aspect-ratio:4/5){
   .stage{gap:8px;padding:0 8px}
   .chip{font-size:13px;padding:4px 10px;top:8px;left:8px}.chip i{display:none}
-  .views{flex-direction:column;top:8px;right:8px}
-  .hint{font-size:13px;bottom:8px;border-radius:14px;padding:6px 10px}
+  .hint{font-size:12px;margin-top:4px}
+  .seg.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top .round{width:44px;height:44px}
   .done .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"paint" "res"}
-  #result{max-height:58vh}
+  #result{max-height:56vh}
   .stats span{font-size:19px}
 }
 @media (max-height:520px) and (min-aspect-ratio:4/5){.tools{padding:8px}.tool{min-height:52px}.top{padding:6px 12px}}
@@ -140,102 +166,121 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
   <symbol id="i-brush" viewBox="0 0 24 24"><path d="M18.4 2.6 9 12l3 3 9.4-9.4a2.1 2.1 0 0 0-3-3Z"/><path d="M9 12c-2.5 0-4.5 1.6-4.5 4.2 0 1.5-.8 2.7-2.5 3.3 1.4 1.3 3.4 1.9 5.3 1.4 3-.7 4.7-3.2 4.7-5.9"/></symbol>
   <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol>
-  <symbol id="i-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
-  <symbol id="i-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
-  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
 </svg>
 
 <section class="screen" id="title">
-  <h1>바나나피카소<small>보고, 돌리고, 똑같이 칠하기</small></h1>
-  <div class="hero"><canvas id="cvT" aria-label="천천히 도는 바나나"></canvas></div>
+  <h1><span data-i="title"></span><small data-i="tag"></small></h1>
+  <div class="hero"><canvas id="cvT" data-ia="heroAria"></canvas></div>
   <div class="menu">
-    <button class="btn main" id="bStart">게임 시작</button>
-    <button class="btn" id="bSet">설정</button>
-    <button class="btn ghost" id="bQuit">종료</button>
+    <button class="btn main" id="bStart" data-i="start"></button>
+    <button class="btn" id="bSet" data-i="settings"></button>
+    <button class="btn ghost" id="bQuit" data-i="quit"></button>
   </div>
   <p class="best" id="tBest"></p>
 </section>
 
 <section class="screen page" id="settings" hidden>
   <div class="in">
-    <div class="bar"><button class="btn round" id="setBack" aria-label="타이틀로"><svg class="i"><use href="#i-back"/></svg></button><h2>설정</h2></div>
+    <div class="bar"><button class="btn round" id="setBack" data-ia="back"><svg class="i"><use href="#i-back"/></svg></button><h2 data-i="settings"></h2></div>
     <div class="card">
-      <h3>난이도</h3>
-      <div class="seg" id="sLv"><button data-v="0">쉬움</button><button data-v="1">보통</button><button data-v="2">어려움</button></div>
+      <h3 data-i="level"></h3>
+      <div class="seg" id="sLv"><button data-v="0"></button><button data-v="1"></button><button data-v="2"></button></div>
       <p id="lvDesc"></p>
     </div>
     <div class="card">
-      <h3>최고 기록</h3>
-      <p id="sBest" style="white-space:pre-line"></p>
-      <button class="btn" id="sClear">기록 지우기</button>
+      <h3 id="langH"></h3>
+      <div class="seg four" id="sLang"><button data-v="ko" lang="ko">한국어</button><button data-v="en" lang="en">English</button><button data-v="ja" lang="ja">日本語</button><button data-v="zh" lang="zh-CN">中文</button></div>
     </div>
   </div>
 </section>
 
 <section class="screen" id="bye" hidden>
-  <h2>게임을 종료했어요</h2>
-  <p>창은 직접 닫아 주세요. 또 놀러 오세요!</p>
-  <button class="btn main" id="byeBack">타이틀로</button>
+  <h2 data-i="byeH"></h2>
+  <p data-i="byeP"></p>
+  <button class="btn main" id="byeBack" data-i="toTitle"></button>
 </section>
 
 <section class="screen" id="game" hidden>
   <div class="top">
-    <button class="btn round" id="gBack" aria-label="타이틀로"><svg class="i"><use href="#i-back"/></svg></button>
-    <div class="timer" aria-live="off"><small>시간</small><span id="hT">0.00초</span></div>
-    <button class="btn main" id="submit"><svg class="i"><use href="#i-check"/></svg>제출</button>
+    <button class="btn round" id="gBack" data-ia="back"><svg class="i"><use href="#i-back"/></svg></button>
+    <div class="timer" aria-live="off"><small data-i="time"></small><span id="hT"></span></div>
+    <button class="btn round" id="front" data-ia="front"><svg class="i"><use href="#i-fit"/></svg></button>
+    <button class="btn main" id="submit"><svg class="i"><use href="#i-check"/></svg><span data-i="submit"></span></button>
   </div>
   <div class="stage">
     <div class="pane ref">
-      <canvas id="cvL" aria-label="참고 바나나. 끌면 두 바나나가 함께 돌아가요"></canvas>
-      <span class="chip">참고 바나나<i style="font-style:normal"> · 끌어서 돌리기</i></span>
+      <canvas id="cvL" data-ia="refAria"></canvas>
+      <span class="chip" data-i="ref"></span>
     </div>
     <div class="pane paint">
-      <canvas id="cvR" aria-label="칠할 바나나"></canvas>
-      <span class="chip" id="pChip">여기에 칠하기</span>
+      <canvas id="cvR" data-ia="paintAria"></canvas>
+      <span class="chip" id="pChip"></span>
       <div id="ring"></div>
-      <div class="views">
-        <button id="rollL" aria-label="왼쪽으로 굴리기"><svg class="i"><use href="#i-ccw"/></svg></button>
-        <button id="rollR" aria-label="오른쪽으로 굴리기"><svg class="i"><use href="#i-cw"/></svg></button>
-        <button id="front" aria-label="정면으로 되돌리기"><svg class="i"><use href="#i-fit"/></svg></button>
-      </div>
-      <div class="hint" id="hint">손가락으로 칠하기 · 두 손가락으로 확대·이동</div>
     </div>
     <div id="result" aria-live="polite">
-      <div class="score"><b id="rAcc">0%</b><span class="badge" id="rNew" hidden>새 기록!</span></div>
+      <div class="score"><b id="rAcc">0%</b><span class="badge" id="rNew" hidden></span></div>
       <div class="stats">
-        <div><small>걸린 시간</small><span id="rTime">–</span></div>
-        <div><small>반점 채움</small><span id="sFill">–</span></div>
-        <div><small>밖으로 칠함</small><span id="sOut">–</span></div>
+        <div><small data-i="rTime"></small><span id="rTime">–</span></div>
+        <div><small data-i="rFill"></small><span id="sFill">–</span></div>
+        <div><small data-i="rOut"></small><span id="sOut">–</span></div>
       </div>
       <p id="rMsg"></p>
-      <div class="key"><span style="--c:#4a2a10">맞게 칠함</span><span style="--c:#00a8ad">놓친 곳</span><span style="--c:#e5322a">밖으로 칠함</span></div>
-      <button class="btn" id="cmp">내 그림 보기</button>
-      <div class="acts"><button class="btn main" id="again">다시하기</button><button class="btn" id="toTitle">타이틀로</button></div>
+      <div class="key"><span style="--c:#4a2a10" data-i="keyOk"></span><span style="--c:#00a8ad" data-i="keyMiss"></span><span style="--c:#e5322a" data-i="keyOut"></span></div>
+      <div class="look">
+        <span data-i="viewHelp"></span>
+        <div class="vbtns">
+          <button id="vOut" data-ia="zout"><svg class="i"><use href="#i-minus"/></svg></button>
+          <button id="vIn" data-ia="zin"><svg class="i"><use href="#i-plus"/></svg></button>
+          <button id="vFront" data-ia="front"><svg class="i"><use href="#i-fit"/></svg></button>
+        </div>
+      </div>
+      <button class="btn" id="cmp"></button>
+      <div class="share" id="shareBox">
+        <h3 data-i="share"></h3>
+        <div class="shb">
+          <a class="btn x" id="shX" target="_blank" rel="noopener"><svg class="i"><use href="#i-x"/></svg><span data-i="shareX"></span></a>
+          <button class="btn" id="shCopy"><svg class="i"><use href="#i-link"/></svg><span data-i="copy"></span></button>
+          <button class="btn" id="shMore" hidden><svg class="i"><use href="#i-share"/></svg><span data-i="more"></span></button>
+        </div>
+        <input id="shUrl" readonly hidden aria-label="URL">
+      </div>
+      <div class="acts"><button class="btn main" id="again"></button><button class="btn" id="toTitle" data-i="toTitle"></button></div>
     </div>
   </div>
-  <label class="scrub" for="scrub"><span>바나나 위치</span><input type="range" id="scrub" min="0.06" max="0.94" step="0.002" value="0.5"></label>
+  <p class="hint" id="hint"></p>
+  <div class="sizes">
+    <label for="size" id="sizeLbl"></label>
+    <input type="range" id="size" min="0.008" max="0.07" step="0.001">
+    <span class="dotw" aria-hidden="true"><span class="dot" id="sizeDot"></span></span>
+  </div>
   <div class="tools">
-    <button class="tool" id="tB" data-t="brush"><svg class="i"><use href="#i-brush"/></svg>붓</button>
-    <button class="tool" id="tE" data-t="erase"><svg class="i"><use href="#i-eraser"/></svg>지우개</button>
-    <button class="tool" id="tSize" aria-label="붓 굵기 바꾸기"><span class="dot" id="sizeDot"></span><span id="sizeTxt">보통</span></button>
-    <button class="tool" id="undo"><svg class="i"><use href="#i-undo"/></svg>되돌리기</button>
+    <button class="tool" id="tB" data-t="brush"><svg class="i"><use href="#i-brush"/></svg><span data-i="brush"></span></button>
+    <button class="tool" id="tE" data-t="erase"><svg class="i"><use href="#i-eraser"/></svg><span data-i="eraser"></span></button>
+    <button class="tool" id="undo"><svg class="i"><use href="#i-undo"/></svg><span data-i="undo"></span></button>
   </div>
 </section>
 
 <div class="dim" id="confirm" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="cfT">
-    <h3 id="cfT">그만하고 타이틀로 갈까요?</h3>
-    <p>지금까지 칠한 그림은 사라져요.</p>
-    <div class="acts"><button class="btn" id="cfNo">계속하기</button><button class="btn main" id="cfYes">타이틀로</button></div>
+    <h3 id="cfT" data-i="cfT"></h3>
+    <p data-i="cfP"></p>
+    <div class="acts"><button class="btn" id="cfNo" data-i="cfNo"></button><button class="btn main" id="cfYes" data-i="cfYes"></button></div>
   </div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-if(!window.THREE){$('tBest').textContent='3D 엔진을 불러오지 못했어요. 새로고침해 주세요.'}else{
+if(!window.THREE){$('tBest').textContent='3D 엔진을 불러오지 못했어요 · Couldn\'t load the 3D engine. Please reload.'}else{
 const LV=[{n:[3,5],r:[.11,.16],k:5,name:'쉬움'},{n:[5,9],r:[.08,.13],k:3,name:'보통'},{n:[8,12],r:[.06,.1],k:2,name:'어려움'}];
 const TW=1024,TH=432,V3=THREE.Vector3;
 const C0=new V3(-1.6,.3,0),C1=new V3(0,-.6,0),C2=new V3(1.6,.3,0);
@@ -247,7 +292,6 @@ const pu=t=>TW/ctan(t).length();                 // 가로 px / 월드 단위
 const pv=t=>TH/(2*Math.PI*Math.max(rad(t),.03)); // 세로 px / 월드 단위
 const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-const fmt=ms=>{const s=ms/1000;return s<60?s.toFixed(2)+'초':Math.floor(s/60)+'분 '+(s%60).toFixed(2).padStart(5,'0')+'초'};
 
 // 바나나 모양
 function geo(){
@@ -373,17 +417,81 @@ function morph(a,k,grow){
   return a;
 }
 
+// 언어
+const L={
+ko:{title:'바나나피카소',tag:'보고, 돌리고, 똑같이 칠하기',heroAria:'천천히 도는 바나나',start:'게임 시작',settings:'설정',quit:'종료',back:'타이틀로',level:'난이도',lang:'언어',
+  lv:['쉬움','보통','어려움'],lvd:['반점이 크고 적어요. 테두리를 넉넉히 봐줘요.','반점 크기와 개수가 알맞아요.','작은 반점이 많고 테두리를 깐깐하게 봐요.'],
+  lvLine:n=>`난이도 ${n} · 설정에서 바꿀 수 있어요`,bestLine:(n,a,t)=>`${n} 최고 기록 ${a}% · ${t}`,
+  byeH:'게임을 종료했어요',byeP:'창은 직접 닫아 주세요. 또 놀러 오세요!',time:'시간',submit:'제출',front:'정면으로 되돌리기',
+  refAria:'참고 바나나. 끌면 두 바나나가 함께 돌아가요',paintAria:'칠할 바나나',ref:'참고 바나나',paintHere:'여기에 칠하기',graded:'채점 결과',mine:'내 그림',theirs:'친구 그림',
+  hintTouch:'바나나를 문질러 칠하기 · 빈 곳을 끌어 돌리기 · 두 손가락으로 확대·이동',hintMouse:'바나나 위를 끌어 칠하기 · 빈 곳을 끌어 돌리기 · 오른쪽 끌기로 이동 · 휠로 확대',
+  brush:'붓',eraser:'지우개',undo:'되돌리기',bSize:'붓 굵기',eSize:'지우개 크기',
+  newBest:'새 기록!',friend:'친구의 결과',rTime:'걸린 시간',rFill:'반점 채움',rOut:'밖으로 칠함',keyOk:'맞게 칠함',keyMiss:'놓친 곳',keyOut:'밖으로 칠함',
+  viewHelp:'끌어서 돌리기 · 두 손가락이나 오른쪽 끌기로 옮기기',zin:'확대',zout:'축소',cmpMine:'내 그림 보기',cmpTheirs:'친구 그림 보기',cmpGrade:'채점 결과 보기',
+  msg:['완벽해요! 100% 달성','거의 완벽해요. 청록색 놓친 곳만 채우면 100%예요.','좋아요. 바나나를 돌려 뒷면 반점도 찾아보세요.','반점을 꼼꼼히, 밖으로 넘치지 않게 칠해 보세요.'],
+  sharedMsg:'친구가 칠한 바나나예요. 같은 바나나로 도전해 보세요!',again:'다시하기',tryIt:'같은 바나나 도전하기',toTitle:'타이틀로',
+  share:'결과 공유하기',shareX:'X에 올리기',copy:'링크 복사',more:'다른 앱',copied:'링크를 복사했어요',copyFail:'아래 링크를 길게 눌러 복사해 주세요',badLink:'공유 링크를 열지 못했어요',
+  shareText:(a,n,t)=>`바나나피카소에서 반점 정확도 ${a}%! (${n} · ${t}) 같은 바나나로 도전해 볼래?`,
+  cfT:'그만하고 타이틀로 갈까요?',cfP:'지금까지 칠한 그림은 사라져요.',cfNo:'계속하기',cfYes:'타이틀로',u:['초','분 ']},
+en:{title:'Banana Picasso',tag:'Look, spin, paint it the same',heroAria:'A slowly spinning banana',start:'Start',settings:'Settings',quit:'Quit',back:'Back to title',level:'Difficulty',lang:'Language',
+  lv:['Easy','Normal','Hard'],lvd:['Big, few spots. Edges are judged loosely.','Balanced spot size and count.','Many small spots. Edges are judged strictly.'],
+  lvLine:n=>`Difficulty: ${n} · change it in Settings`,bestLine:(n,a,t)=>`${n} best: ${a}% · ${t}`,
+  byeH:'Thanks for playing',byeP:'You can close this window now. Come back anytime!',time:'Time',submit:'Submit',front:'Reset view',
+  refAria:'Reference banana. Drag to spin both bananas',paintAria:'Banana to paint',ref:'Reference',paintHere:'Paint here',graded:'Graded',mine:'My painting',theirs:'Their painting',
+  hintTouch:'Rub the banana to paint · drag empty space to spin · two fingers to zoom & move',hintMouse:'Drag on the banana to paint · drag empty space to spin · right-drag to move · wheel to zoom',
+  brush:'Brush',eraser:'Eraser',undo:'Undo',bSize:'Brush size',eSize:'Eraser size',
+  newBest:'New best!',friend:"Friend's result",rTime:'Time',rFill:'Spots filled',rOut:'Outside',keyOk:'Correct',keyMiss:'Missed',keyOut:'Outside',
+  viewHelp:'Drag to spin · two fingers or right-drag to move',zin:'Zoom in',zout:'Zoom out',cmpMine:'Show my painting',cmpTheirs:'Show their painting',cmpGrade:'Show grading',
+  msg:['Perfect! 100%!','So close. Fill the teal spots you missed for 100%.','Nice. Spin the banana and look for spots on the back.','Paint the spots carefully and stay inside the lines.'],
+  sharedMsg:'This is how your friend painted it. Try the same banana!',again:'Play again',tryIt:'Try this banana',toTitle:'Title',
+  share:'Share your result',shareX:'Post on X',copy:'Copy link',more:'More',copied:'Link copied',copyFail:'Press and hold the link below to copy it',badLink:"Couldn't open the shared link",
+  shareText:(a,n,t)=>`I got ${a}% on Banana Picasso! (${n} · ${t}) Can you beat me on the same banana?`,
+  cfT:'Leave this game?',cfP:'Your painting will be lost.',cfNo:'Keep playing',cfYes:'Leave',u:['s','m ']},
+ja:{title:'バナナピカソ',tag:'見て、回して、そっくりに塗ろう',heroAria:'ゆっくり回るバナナ',start:'スタート',settings:'設定',quit:'終了',back:'タイトルへ',level:'難易度',lang:'言語',
+  lv:['かんたん','ふつう','むずかしい'],lvd:['大きな斑点が少なめ。ふちの判定はゆるめ。','斑点の大きさと数がほどよい。','小さな斑点がたくさん。ふちの判定はきびしめ。'],
+  lvLine:n=>`難易度 ${n}・設定で変えられます`,bestLine:(n,a,t)=>`${n} ベスト ${a}%・${t}`,
+  byeH:'遊んでくれてありがとう',byeP:'このウィンドウは閉じてください。またね!',time:'タイム',submit:'提出',front:'正面に戻す',
+  refAria:'お手本のバナナ。ドラッグで2本いっしょに回ります',paintAria:'塗るバナナ',ref:'お手本',paintHere:'ここに塗る',graded:'採点結果',mine:'わたしの絵',theirs:'友だちの絵',
+  hintTouch:'バナナをなぞって塗る・空いた所をドラッグで回転・2本指で拡大と移動',hintMouse:'バナナの上をドラッグで塗る・空いた所をドラッグで回転・右ドラッグで移動・ホイールで拡大',
+  brush:'筆',eraser:'消しゴム',undo:'元に戻す',bSize:'筆の太さ',eSize:'消しゴムの大きさ',
+  newBest:'自己ベスト!',friend:'友だちの結果',rTime:'タイム',rFill:'斑点の塗り',rOut:'はみ出し',keyOk:'正解',keyMiss:'塗り残し',keyOut:'はみ出し',
+  viewHelp:'ドラッグで回転・2本指か右ドラッグで移動',zin:'拡大',zout:'縮小',cmpMine:'自分の絵を見る',cmpTheirs:'友だちの絵を見る',cmpGrade:'採点結果を見る',
+  msg:['パーフェクト!100%達成','あと少し。青緑の塗り残しを埋めれば100%。','いいね。バナナを回して裏の斑点も探そう。','斑点をていねいに、はみ出さないように塗ろう。'],
+  sharedMsg:'友だちが塗ったバナナです。同じバナナに挑戦しよう!',again:'もう一回',tryIt:'同じバナナに挑戦',toTitle:'タイトルへ',
+  share:'結果をシェア',shareX:'Xでポスト',copy:'リンクをコピー',more:'ほかのアプリ',copied:'リンクをコピーしました',copyFail:'下のリンクを長押ししてコピーしてください',badLink:'シェアリンクを開けませんでした',
+  shareText:(a,n,t)=>`バナナピカソで正確さ${a}%!(${n}・${t})同じバナナで挑戦してみて!`,
+  cfT:'タイトルに戻りますか?',cfP:'塗った絵は消えます。',cfNo:'続ける',cfYes:'タイトルへ',u:['秒','分']},
+zh:{title:'香蕉毕加索',tag:'看一看、转一转、照着涂',heroAria:'慢慢旋转的香蕉',start:'开始游戏',settings:'设置',quit:'退出',back:'返回标题',level:'难度',lang:'语言',
+  lv:['简单','普通','困难'],lvd:['斑点大而少,边缘判定宽松。','斑点大小和数量适中。','小斑点很多,边缘判定严格。'],
+  lvLine:n=>`难度:${n} · 可在设置中更改`,bestLine:(n,a,t)=>`${n} 最佳 ${a}% · ${t}`,
+  byeH:'感谢游玩',byeP:'请自行关闭窗口。欢迎再来!',time:'时间',submit:'提交',front:'回到正面',
+  refAria:'参考香蕉。拖动可让两根香蕉一起旋转',paintAria:'要涂的香蕉',ref:'参考香蕉',paintHere:'在这里涂',graded:'评分结果',mine:'我的作品',theirs:'好友的作品',
+  hintTouch:'在香蕉上涂抹 · 拖动空白处旋转 · 双指缩放和移动',hintMouse:'在香蕉上拖动来涂 · 拖动空白处旋转 · 右键拖动移动 · 滚轮缩放',
+  brush:'画笔',eraser:'橡皮擦',undo:'撤销',bSize:'画笔粗细',eSize:'橡皮擦大小',
+  newBest:'新纪录!',friend:'好友的结果',rTime:'用时',rFill:'斑点覆盖',rOut:'涂出界',keyOk:'正确',keyMiss:'漏涂',keyOut:'涂出界',
+  viewHelp:'拖动旋转 · 双指或右键拖动来移动',zin:'放大',zout:'缩小',cmpMine:'看我的作品',cmpTheirs:'看好友的作品',cmpGrade:'看评分结果',
+  msg:['完美!达成 100%','差一点!补上青色的漏涂处就是 100%。','不错。转动香蕉,找找背面的斑点。','仔细涂斑点,别涂到外面。'],
+  sharedMsg:'这是好友涂的香蕉。用同一根香蕉来挑战吧!',again:'再来一次',tryIt:'挑战同一根香蕉',toTitle:'返回标题',
+  share:'分享结果',shareX:'发到 X',copy:'复制链接',more:'其他应用',copied:'链接已复制',copyFail:'请长按下方链接进行复制',badLink:'无法打开分享链接',
+  shareText:(a,n,t)=>`我在香蕉毕加索拿到了 ${a}% 的准确度!(${n} · ${t})用同一根香蕉来挑战吧!`,
+  cfT:'要返回标题吗?',cfP:'已涂的内容会丢失。',cfNo:'继续',cfYes:'返回标题',u:['秒','分']}};
+const LANGS=['ko','en','ja','zh'],HL={ko:'ko',en:'en',ja:'ja',zh:'zh-CN'};
+
 // 설정과 기록
-const BRS=[.016,.028,.045],BRN=['가늘게','보통','굵게'];
-const LVD=['반점이 크고 적어요. 테두리를 넉넉히 봐줘요.','반점 크기와 개수가 알맞아요.','작은 반점이 많고 테두리를 깐깐하게 봐요.'];
-let cfg={lv:1,br:1};try{Object.assign(cfg,JSON.parse(localStorage.getItem('banana-cfg')||'{}'))}catch(x){}
+let cfg={lv:1,lang:null,bs:.028,es:.045};try{Object.assign(cfg,JSON.parse(localStorage.getItem('banana-cfg')||'{}'))}catch(x){}
+if(!LANGS.includes(cfg.lang)){const n=(navigator.language||'').slice(0,2).toLowerCase();cfg.lang=LANGS.includes(n)?n:'en'}
+cfg.bs=+cfg.bs||.028;cfg.es=+cfg.es||.045;
+const T=k=>{const d=L[cfg.lang];return k in d?d[k]:L.ko[k]};
 const saveCfg=()=>{try{localStorage.setItem('banana-cfg',JSON.stringify(cfg))}catch(x){}};
 const getBest=lv=>{try{return JSON.parse(localStorage.getItem('banana3d-best-'+lv)||'null')}catch(x){return null}};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=ms=>{const s=ms/1000,u=T('u');return s<60?s.toFixed(2)+u[0]:Math.floor(s/60)+u[1]+(s%60).toFixed(2).padStart(5,'0')+u[0]};
+const lvName=i=>T('lv')[i];
+const coarse=matchMedia('(pointer: coarse)');
 
 // 장면 세 개: 타이틀, 참고, 칠하기
 function view(cv){
-  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=THREE.sRGBEncoding;
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:false});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=THREE.sRGBEncoding;
   r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.85;
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(33,1.25,.1,50);cam.position.set(0,0,5.7);
   sc.add(new THREE.HemisphereLight(0xfff1d6,0x40281a,.55));
@@ -400,15 +508,16 @@ const BT=banana(refT),BL=banana(refT),BP=banana(showT);VT.sc.add(BT.grp);VL.sc.a
 const q=new THREE.Quaternion(),pan={x:0,y:0},TAN=Math.tan(16.5*Math.PI/180);let zf=1,dirty=true,needFit=true;
 // 좁은 세로 칸이면 바나나 굵기가 잘 보이도록 처음부터 확대
 const defZ=()=>{const a=VR.cam.aspect;return a<.8?clamp(.36+(a-.26)*1.1,.36,.9):1};
-const fitZ=V=>(V.roll?Math.max(2.05/TAN,.8/(TAN*V.cam.aspect)):Math.max(2.05/(TAN*V.cam.aspect),.8/TAN))*1.04;
-// 화면에서 끈 방향을 월드 방향으로 (세로 칸이면 90도 돌려서)
-const toW=(V,dx,dy)=>{const c=Math.cos(V.roll||0),s=Math.sin(V.roll||0);return[dx*c+dy*s,dx*s-dy*c]};
-function apply(){BL.grp.quaternion.copy(q);BP.grp.quaternion.copy(q);for(const V of [VL,VR]){V.cam.position.set(pan.x,pan.y,fitZ(V)*zf);V.cam.rotation.set(0,0,V.roll||0);V.cam.updateMatrixWorld()}VT.cam.position.set(0,0,fitZ(VT)*.92);dirty=true}
-function resize(){for(const V of [VT,VL,VR]){const w=V.cv.clientWidth,h=V.cv.clientHeight;if(!w||!h)continue;V.r.setSize(w,h,false);V.cam.aspect=w/h;V.roll=0;V.cam.updateProjectionMatrix()}if(VR.cv.clientWidth){$('game').classList.toggle('narrow',VR.cam.aspect<.8);if(needFit){zf=defZ();needFit=false}}apply()}
+const fitZ=V=>Math.max(2.05/(TAN*V.cam.aspect),.8/TAN)*1.04;
+function apply(){BL.grp.quaternion.copy(q);BP.grp.quaternion.copy(q);for(const V of [VL,VR]){V.cam.position.set(pan.x,pan.y,fitZ(V)*zf);V.cam.updateMatrixWorld()}VT.cam.position.set(0,0,fitZ(VT)*.92);dirty=true}
+function resize(){for(const V of [VT,VL,VR]){const w=V.cv.clientWidth,h=V.cv.clientHeight;if(!w||!h)continue;V.r.setSize(w,h,false);V.cam.aspect=w/h;V.cam.updateProjectionMatrix()}if(VR.cv.clientWidth&&needFit){zf=defZ();needFit=false}apply()}
 const sizer=new ResizeObserver(resize);[VT,VL,VR].forEach(V=>sizer.observe(V.cv));
+const viewReset=()=>{q.identity();zf=defZ();pan.x=pan.y=0;apply()};
+const zoomBy=f=>{zf=clamp(zf*f,.15,1.25);apply()};
 
 // 상태
-let S={seed:0,lv:1,t0:null,tEnd:null,done:false,res:null},spots=[],truth,ero,dil,sid,undoSt=[],showCmp=false,cmpC=null,tool='brush',bi=1,size=BRS[1],scr='title';
+let S={seed:0,lv:1,t0:null,tEnd:null,done:false,res:null,shared:false,url:null},spots=[],truth,ero,dil,sid,undoSt=[],showCmp=false,cmpC=null,tool='brush',scr='title';
+const curSize=()=>tool==='erase'?cfg.es:cfg.bs;
 function compose(){
   sx.globalCompositeOperation='source-over';sx.drawImage(base,0,0);
   if(showCmp&&cmpC)sx.drawImage(cmpC,0,0);
@@ -416,62 +525,75 @@ function compose(){
     sx.globalCompositeOperation='multiply';sx.drawImage(tintC,0,0);sx.globalCompositeOperation='source-over'}
   showT.needsUpdate=true;dirty=true;
 }
-
 function reset(seed,lv){
-  S={seed,lv,t0:null,tEnd:null,done:false,res:null};
+  S={seed,lv,t0:null,tEnd:null,done:false,res:null,shared:false,url:null};
   spots=makeSpots(seed,lv);drawRef();masks();
-  px.clearRect(0,0,TW,TH);undoSt=[];showCmp=false;cmpC=null;compose();
-  q.identity();zf=defZ();needFit=true;pan.x=pan.y=0;$('scrub').value=.5;tool='brush';bi=cfg.br;size=BRS[bi];
-  $('game').classList.remove('done');$('pChip').textContent='여기에 칠하기';$('hint').style.opacity=1;apply();ui();
+  px.globalCompositeOperation='source-over';px.clearRect(0,0,TW,TH);undoSt=[];showCmp=false;cmpC=null;compose();
+  tool='brush';needFit=true;q.identity();zf=defZ();pan.x=pan.y=0;
+  $('game').classList.remove('done');$('shUrl').hidden=true;apply();chip();ui();
 }
+function chip(){$('pChip').textContent=!S.done?T('paintHere'):showCmp?T('graded'):T(S.shared?'theirs':'mine')}
 function ui(){
   document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool));
   $('undo').disabled=!undoSt.length||S.done;$('submit').disabled=S.done||S.t0==null;
   $('hT').textContent=fmt(S.t0==null?0:(S.tEnd??performance.now())-S.t0);
-  const d=8+bi*7;$('sizeDot').style.width=$('sizeDot').style.height=d+'px';$('sizeTxt').textContent=BRN[bi];
+  const s=curSize(),inp=$('size');if(Math.abs(+inp.value-s)>1e-6)inp.value=s;
+  $('sizeLbl').textContent=T(tool==='erase'?'eSize':'bSize');
+  const d=Math.round(6+(s-.008)/.062*26);$('sizeDot').style.width=$('sizeDot').style.height=d+'px';
 }
 function tick(){ui();if(S.t0!=null&&!S.done)requestAnimationFrame(tick)}
+function applyLang(){
+  document.documentElement.lang=HL[cfg.lang];document.title=T('title');
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.ia)));
+  document.querySelectorAll('#sLv button').forEach(b=>b.textContent=lvName(+b.dataset.v));
+  $('langH').textContent=T('lang')+(cfg.lang==='en'?'':' · Language');
+  $('hint').textContent=T(coarse.matches?'hintTouch':'hintMouse');
+  setInfo();titleInfo();chip();ui();if(S.done&&S.res)resultText();
+}
 
 // 화면 전환
 function show(id){scr=id;for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==id;$('confirm').hidden=true;requestAnimationFrame(resize);if(id==='title')titleInfo();if(id==='settings')setInfo()}
-function titleInfo(){const b=getBest(cfg.lv);$('tBest').textContent=b?`${LV[cfg.lv].name} 최고 기록 ${b.acc.toFixed(1)}% · ${fmt(b.ms)}`:`난이도 ${LV[cfg.lv].name} · 설정에서 바꿀 수 있어요`}
+function titleInfo(){const b=getBest(cfg.lv),n=lvName(cfg.lv);$('tBest').textContent=b?T('bestLine')(n,b.acc.toFixed(1),fmt(b.ms)):T('lvLine')(n)}
 function setInfo(){
   document.querySelectorAll('#sLv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===cfg.lv));
-  $('lvDesc').textContent=LVD[cfg.lv];
-  $('sBest').textContent=LV.map((l,i)=>{const b=getBest(i);return `${l.name} ${b?b.acc.toFixed(1)+'% · '+fmt(b.ms):'기록 없음'}`}).join('\n');
+  document.querySelectorAll('#sLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.lang));
+  $('lvDesc').textContent=T('lvd')[cfg.lv];
 }
-const newGame=()=>{reset((Math.random()*1e9)|0,cfg.lv);show('game')};
-$('bStart').onclick=newGame;
+const rnd=()=>(Math.random()*1e9)|0;
+const clearShare=()=>{if(/[?&]r=/.test(location.search))try{history.replaceState(null,'',location.pathname)}catch(x){}};
+$('bStart').onclick=()=>{reset(rnd(),cfg.lv);show('game')};
 $('bSet').onclick=()=>show('settings');
 $('setBack').onclick=()=>show('title');
 $('bQuit').onclick=()=>{try{window.close()}catch(x){}show('bye')};
 $('byeBack').onclick=()=>show('title');
 $('sLv').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.lv=+b.dataset.v;saveCfg();setInfo()};
-$('sClear').onclick=()=>{try{LV.forEach((l,i)=>localStorage.removeItem('banana3d-best-'+i))}catch(x){}setInfo();$('sBest').textContent='기록을 지웠어요.'};
-$('gBack').onclick=()=>{if(S.t0!=null&&!S.done){$('confirm').hidden=false;$('cfNo').focus()}else show('title')};
+$('sLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.lang=b.dataset.v;saveCfg();applyLang()};
+$('gBack').onclick=()=>{if(S.t0!=null&&!S.done){$('confirm').hidden=false;$('cfNo').focus()}else{clearShare();show('title')}};
 $('cfNo').onclick=()=>$('confirm').hidden=true;
 $('cfYes').onclick=()=>show('title');
-$('again').onclick=()=>{reset((Math.random()*1e9)|0,cfg.lv);requestAnimationFrame(resize)};
-$('toTitle').onclick=()=>show('title');
+$('again').onclick=()=>{if(S.shared){const {seed,lv}=S;clearShare();reset(seed,lv)}else reset(rnd(),cfg.lv);requestAnimationFrame(resize)};
+$('toTitle').onclick=()=>{clearShare();show('title')};
 
 // 칠하기
 function stamp(u,v){
-  const t=Math.min(.99,Math.max(.01,u)),ru=size*pu(t),rv=size*pv(t),cx=u*TW,cy=v*TH;
+  const s=curSize(),t=Math.min(.99,Math.max(.01,u)),ru=s*pu(t),rv=s*pv(t),cx=u*TW,cy=v*TH;
   for(const o of OFFS){px.beginPath();px.ellipse(cx,cy+o,ru,rv,0,0,Math.PI*2);px.fill()}
 }
 function line(a,b){
   const du=b[0]-a[0];let dv=b[1]-a[1];if(dv>.5)dv-=1;if(dv<-.5)dv+=1;
   const d=Math.hypot(du*TW,dv*TH);if(d>160){stamp(b[0],b[1]);return}
-  const t=Math.min(.99,Math.max(.01,b[0])),step=Math.max(1,Math.min(size*pu(t),size*pv(t))*.35),n=Math.ceil(d/step);
-  for(let i=1;i<=n;i++){const s=i/n;stamp(a[0]+du*s,((a[1]+dv*s)%1+1)%1)}
+  const s=curSize(),t=Math.min(.99,Math.max(.01,b[0])),step=Math.max(1,Math.min(s*pu(t),s*pv(t))*.35),n=Math.ceil(d/step);
+  for(let i=1;i<=n;i++){const k=i/n;stamp(a[0]+du*k,((a[1]+dv*k)%1+1)%1)}
 }
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),ring=$('ring');
 function hit(x,y){const r=VR.cv.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-((y-r.top)/r.height)*2+1);ray.setFromCamera(ndc,VR.cam);
   const h=ray.intersectObject(BP.m)[0];return h&&h.uv?[h.uv.x,1-h.uv.y]:null}
-function ringAt(x,y){const r=VR.cv.getBoundingClientRect(),z=zf*fitZ(VR),d=2*size/(2*z*TAN)*r.height;
+function ringAt(x,y){const r=VR.cv.getBoundingClientRect(),z=zf*fitZ(VR),d=2*curSize()/(2*z*TAN)*r.height;
   ring.style.width=ring.style.height=d+'px';ring.style.left=(x-r.left)+'px';ring.style.top=(y-r.top)+'px';ring.style.opacity=1}
 const ringOff=()=>ring.style.opacity=0;
-function rot(dx,dy){const [wx,wy]=toW(VR,dx,dy),ax=new V3(-wy,wx,0),a=ax.length()*.009;if(!a)return;ax.normalize();q.premultiply(new THREE.Quaternion().setFromAxisAngle(ax,a));apply()}
+function rot(dx,dy){const ax=new V3(dy,dx,0),a=ax.length()*.009;if(!a)return;ax.normalize();q.premultiply(new THREE.Quaternion().setFromAxisAngle(ax,a));apply()}
+function panBy(dx,dy,cv){const r=cv.getBoundingClientRect(),wpp=2*zf*fitZ(VR)*TAN/r.height;pan.x=clamp(pan.x-dx*wpp,-2,2);pan.y=clamp(pan.y+dy*wpp,-2,2);apply()}
 
 const P=new Map();let mode=null,stroke=null,g=null,last=null,space=false;
 function paintTo(x,y){const p=hit(x,y);if(p){stroke.last?line(stroke.last,p):stamp(p[0],p[1])}stroke.last=p}
@@ -481,20 +603,25 @@ function down(e,canPaint){
   P.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(P.size===2){cancelStroke();mode='g';const [a,b]=[...P.values()];g={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2,zf,cv};return}
   if(P.size>2||mode==='w')return;
-  if(!canPaint||S.done||e.button===2||space){mode='r';last={x:e.clientX,y:e.clientY};cv.style.cursor='grabbing';return}
+  last={x:e.clientX,y:e.clientY};
+  if(e.button===2){mode='m';cv.style.cursor='move';ringOff();return}
+  // 바나나 밖을 누르면 돌리기, 바나나 위를 누르면 칠하기
+  if(!canPaint||S.done||space||!hit(e.clientX,e.clientY)){mode='r';cv.style.cursor='grabbing';ringOff();return}
   mode='p';undoSt.push(px.getImageData(0,0,TW,TH));if(undoSt.length>20)undoSt.shift();
   stroke={last:null,first:S.t0==null};if(S.t0==null){S.t0=performance.now();tick()}
   px.globalCompositeOperation=tool==='erase'?'destination-out':'source-over';px.fillStyle='#4a2a10';
-  paintTo(e.clientX,e.clientY);compose();ringAt(e.clientX,e.clientY);$('hint').style.opacity=0;ui();
+  paintTo(e.clientX,e.clientY);compose();ringAt(e.clientX,e.clientY);ui();
 }
 function move(e,canPaint){
-  if(!P.has(e.pointerId)){if(canPaint&&e.pointerType==='mouse'&&!S.done&&!space)ringAt(e.clientX,e.clientY);return}
+  const cv=e.currentTarget;
+  if(!P.has(e.pointerId)){
+    if(canPaint&&e.pointerType==='mouse'&&!S.done&&!space){if(hit(e.clientX,e.clientY)){cv.style.cursor='none';ringAt(e.clientX,e.clientY)}else{cv.style.cursor='grab';ringOff()}}
+    return}
   P.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(mode==='g'&&P.size>=2){const [a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-    zf=clamp(g.zf*g.d/Math.max(d,1),.15,1.25);
-    const r=g.cv.getBoundingClientRect(),wpp=2*zf*fitZ(VR)*TAN/r.height;
-    const [wx,wy]=toW(VR,mx-g.mx,my-g.my);pan.x=clamp(pan.x-wx*wpp,-2,2);pan.y=clamp(pan.y-wy*wpp,-2,2);g.mx=mx;g.my=my;apply();return}
+    zf=clamp(g.zf*g.d/Math.max(d,1),.15,1.25);panBy(mx-g.mx,my-g.my,g.cv);g.mx=mx;g.my=my;return}
   if(mode==='r'){rot(e.clientX-last.x,e.clientY-last.y);last={x:e.clientX,y:e.clientY};return}
+  if(mode==='m'){panBy(e.clientX-last.x,e.clientY-last.y,cv);last={x:e.clientX,y:e.clientY};return}
   if(mode==='p'&&stroke){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const ev of (evs.length?evs:[e]))paintTo(ev.clientX,ev.clientY);compose();ringAt(e.clientX,e.clientY)}
 }
 function up(e){
@@ -508,7 +635,7 @@ for(const [cv,canPaint] of [[VL.cv,false],[VR.cv,true]]){
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!P.size)ringOff()});
   cv.addEventListener('contextmenu',e=>e.preventDefault());
-  cv.addEventListener('wheel',e=>{e.preventDefault();zf=clamp(zf*(1+e.deltaY*.0012),.15,1.25);apply()},{passive:false});
+  cv.addEventListener('wheel',e=>{e.preventDefault();zoomBy(1+e.deltaY*.0012)},{passive:false});
 }
 addEventListener('keydown',e=>{if(scr!=='game'||S.done)return;
   if(e.code==='Space'){space=true;e.preventDefault()}
@@ -517,38 +644,90 @@ addEventListener('keydown',e=>{if(scr!=='game'||S.done)return;
 addEventListener('keyup',e=>{if(e.code==='Space')space=false});
 
 $('tB').onclick=()=>{tool='brush';ui()};$('tE').onclick=()=>{tool='erase';ui()};
-$('tSize').onclick=()=>{bi=(bi+1)%3;size=BRS[bi];cfg.br=bi;saveCfg();ui()};
+$('size').oninput=e=>{const v=+e.target.value;if(tool==='erase')cfg.es=v;else cfg.bs=v;ui()};
+$('size').onchange=saveCfg;
 $('undo').onclick=()=>{if(!undoSt.length||S.done)return;px.putImageData(undoSt.pop(),0,0);compose();ui()};
-const roll=a=>{q.multiply(new THREE.Quaternion().setFromAxisAngle(new V3(1,0,0),a));apply()};
-$('rollL').onclick=()=>roll(-Math.PI/4);$('rollR').onclick=()=>roll(Math.PI/4);
-$('front').onclick=()=>{q.identity();zf=defZ();$('scrub').value=.5;follow(.5)};
-// 슬라이더: 휜 바나나의 가운데 선을 따라 화면 이동
-function follow(t){const p=cpt(+t).applyQuaternion(q);pan.x=p.x;pan.y=p.y+.12;apply()}
-$('scrub').oninput=e=>follow(e.target.value);
-$('cmp').onclick=()=>{showCmp=!showCmp;$('cmp').textContent=showCmp?'내 그림 보기':'채점 결과 보기';$('pChip').textContent=showCmp?'채점 결과':'내 그림';compose()};
+$('front').onclick=viewReset;$('vFront').onclick=viewReset;
+$('vIn').onclick=()=>zoomBy(1/1.25);$('vOut').onclick=()=>zoomBy(1.25);
+$('cmp').onclick=()=>{showCmp=!showCmp;compose();resultText()};
 
 // 채점
-$('submit').onclick=()=>{
-  if(S.done||S.t0==null)return;
-  S.tEnd=performance.now();S.done=true;ringOff();
+function grade(){
   const d=px.getImageData(0,0,TW,TH).data;let ct=0,cp=0,op=0,area=0;const out=new ImageData(TW,TH),o=out.data;
   for(let p=0;p<TW*TH;p++){const Pp=d[p*4+3]>127,k=p*4;if(truth[p])area++;
     if(ero[p]){ct++;if(Pp){cp++;o[k]=74;o[k+1]=42;o[k+2]=16;o[k+3]=255}else{o[k]=0;o[k+1]=168;o[k+2]=173;o[k+3]=255}}
     else if(!dil[p]){if(Pp){op++;o[k]=229;o[k+1]=50;o[k+2]=42;o[k+3]=255}}
     else if(Pp){o[k]=74;o[k+1]=42;o[k+2]=16;o[k+3]=255}}
   cmpC=mk(TW,TH);cmpC.getContext('2d').putImageData(out,0,0);
-  const acc=Math.round(cp/(ct+op)*1000)/10,ms=S.tEnd-S.t0;
-  S.res={acc,ms,fill:cp/ct*100,out:op/area*100};
-  let nb=false;const b=getBest(S.lv);if(!b||acc>b.acc||(acc===b.acc&&ms<b.ms)){try{localStorage.setItem('banana3d-best-'+S.lv,JSON.stringify({acc,ms}));nb=true}catch(x){}}
-  showCmp=true;compose();
-  $('game').classList.add('done');$('pChip').textContent='채점 결과';
-  $('rTime').textContent=fmt(ms);$('sFill').textContent=S.res.fill.toFixed(1)+'%';$('sOut').textContent=S.res.out.toFixed(1)+'%';
-  $('rNew').hidden=!nb;$('cmp').textContent='내 그림 보기';
-  $('rMsg').textContent=acc>=100?'완벽해요! 100% 달성':acc>=90?'거의 완벽해요. 청록색 놓친 곳만 채우면 100%예요.':acc>=70?'좋아요. 바나나를 돌려 뒷면 반점도 찾아보세요.':'반점을 꼼꼼히, 밖으로 넘치지 않게 칠해 보세요.';
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
-  const cnt=t=>{const k=still?1:Math.min(1,(t-t0)/700);$('rAcc').textContent=(acc*(1-(1-k)**3)).toFixed(1)+'%';if(k<1)requestAnimationFrame(cnt)};requestAnimationFrame(cnt);
-  ui();requestAnimationFrame(resize);$('again').focus({preventScroll:true});
+  return{acc:Math.round(cp/(ct+op)*1000)/10,fill:cp/ct*100,out:op/area*100};
+}
+$('submit').onclick=()=>{
+  if(S.done||S.t0==null)return;
+  S.tEnd=performance.now();ringOff();
+  const r=grade(),ms=S.tEnd-S.t0;S.res={...r,ms,nb:false};
+  const b=getBest(S.lv);if(!b||r.acc>b.acc||(r.acc===b.acc&&ms<b.ms)){try{localStorage.setItem('banana3d-best-'+S.lv,JSON.stringify({acc:r.acc,ms}));S.res.nb=true}catch(x){}}
+  finish();
+  makeUrl().then(u=>{S.url=u;shareLinks()}).catch(()=>{});
 };
+function finish(){
+  S.done=true;showCmp=true;compose();$('shX').removeAttribute('href');
+  $('game').classList.add('done');resultText();
+  const acc=S.res.acc,still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
+  const cnt=t=>{const k=still?1:Math.min(1,(t-t0)/700);$('rAcc').textContent=(acc*(1-(1-k)**3)).toFixed(1)+'%';if(k<1)requestAnimationFrame(cnt)};requestAnimationFrame(cnt);
+  ui();requestAnimationFrame(()=>{resize();viewReset()});$('again').focus({preventScroll:true});
+}
+function resultText(){
+  const r=S.res;chip();
+  $('rAcc').textContent=r.acc.toFixed(1)+'%';
+  $('rTime').textContent=fmt(r.ms);$('sFill').textContent=r.fill.toFixed(1)+'%';$('sOut').textContent=r.out.toFixed(1)+'%';
+  $('rNew').hidden=!(r.nb||S.shared);$('rNew').textContent=T(S.shared?'friend':'newBest');
+  $('cmp').textContent=showCmp?T(S.shared?'cmpTheirs':'cmpMine'):T('cmpGrade');
+  $('rMsg').textContent=S.shared?T('sharedMsg'):T('msg')[r.acc>=100?0:r.acc>=90?1:r.acc>=70?2:3];
+  $('again').textContent=T(S.shared?'tryIt':'again');
+  $('shareBox').hidden=S.shared;if(S.url)shareLinks();
+}
+
+// 공유: 결과와 그림을 링크에 담기
+const SHARE_BASE=/\.github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://app-made.github.io/banana-picasso/';
+const MW=256,MH=108,HDR=16;
+const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function zip(u8,un){const s=new Blob([u8]).stream().pipeThrough(un?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function makeUrl(){
+  const c=mk(MW,MH),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(paintC,0,0,MW,MH);
+  const d=x.getImageData(0,0,MW,MH).data,bits=new Uint8Array(MW*MH/8);
+  for(let p=0;p<MW*MH;p++)if(d[p*4+3]>100)bits[p>>3]|=1<<(p&7);
+  let body=bits,z=0;if(window.CompressionStream)try{const c2=await zip(bits);if(c2.length<bits.length){body=c2;z=1}}catch(x){}
+  const all=new Uint8Array(HDR+body.length),v=new DataView(all.buffer),r=S.res;
+  v.setUint8(0,1);v.setUint8(1,S.lv|z<<4);v.setUint32(2,S.seed>>>0);v.setUint16(6,Math.round(r.acc*10));
+  v.setUint32(8,Math.min(4e9,Math.round(r.ms)));v.setUint16(12,Math.round(clamp(r.fill,0,100)*10));v.setUint16(14,Math.round(clamp(r.out,0,6500)*10));
+  all.set(body,HDR);return SHARE_BASE+'?r='+b64u(all);
+}
+async function openShared(str){
+  const u=ub64(str),v=new DataView(u.buffer);if(u.length<HDR||v.getUint8(0)!==1)throw 0;
+  const lv=v.getUint8(1)&15,z=v.getUint8(1)>>4;if(lv>2)throw 0;
+  let bits=u.subarray(HDR);if(z)bits=await zip(bits,true);if(bits.length<MW*MH/8)throw 0;
+  reset(v.getUint32(2),lv);
+  const c=mk(MW,MH),x=c.getContext('2d'),id=x.createImageData(MW,MH);
+  for(let p=0;p<MW*MH;p++)if(bits[p>>3]>>(p&7)&1){id.data[p*4]=74;id.data[p*4+1]=42;id.data[p*4+2]=16;id.data[p*4+3]=255}
+  x.putImageData(id,0,0);px.imageSmoothingEnabled=true;px.drawImage(c,0,0,TW,TH);
+  const d=px.getImageData(0,0,TW,TH);for(let i=3;i<d.data.length;i+=4)d.data[i]=d.data[i]>127?255:0;px.putImageData(d,0,0);
+  grade();
+  S.shared=true;S.t0=0;S.tEnd=v.getUint32(8);
+  S.res={acc:v.getUint16(6)/10,ms:S.tEnd,fill:v.getUint16(12)/10,out:v.getUint16(14)/10,nb:false};
+  show('game');finish();
+}
+const shareText=()=>T('shareText')(S.res.acc.toFixed(1),lvName(S.lv),fmt(S.res.ms));
+function shareLinks(){$('shX').href='https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(S.url);$('shMore').hidden=!navigator.share}
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
+async function copyText(s){
+  try{await navigator.clipboard.writeText(s);return true}catch(x){}
+  try{const a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(x){return false}
+}
+async function ensureUrl(){if(!S.url){S.url=await makeUrl();shareLinks()}return S.url}
+$('shX').onclick=e=>{if(!S.url){e.preventDefault();ensureUrl().then(()=>window.open($('shX').href,'_blank','noopener'))}};
+$('shCopy').onclick=async()=>{const u=await ensureUrl();if(await copyText(u))toast(T('copied'));else{const i=$('shUrl');i.hidden=false;i.value=u;i.focus();i.select();toast(T('copyFail'))}};
+$('shMore').onclick=async()=>{const u=await ensureUrl();navigator.share({title:T('title'),text:shareText(),url:u}).catch(()=>{})};
 
 // 그리기 반복
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -557,7 +736,11 @@ function loop(t){
   else if(scr==='game'&&dirty){dirty=false;VL.r.render(VL.sc,VL.cam);VR.r.render(VR.sc,VR.cam)}
   requestAnimationFrame(loop);
 }
-const start=()=>{reset((Math.random()*1e9)|0,cfg.lv);show('title');requestAnimationFrame(loop)};
+const start=()=>{
+  applyLang();reset(rnd(),cfg.lv);show('title');requestAnimationFrame(loop);
+  const r=new URLSearchParams(location.search).get('r');
+  if(r)openShared(r).catch(()=>{clearShare();show('title');toast(T('badLink'))});
+};
 const img=new Image();let booted=false;const boot=()=>{if(booted)return;booted=true;start()};
 img.onload=()=>{try{photoBase(img);bumpT.needsUpdate=true}catch(x){}boot()};img.onerror=boot;img.src='peel.jpg';
 }
