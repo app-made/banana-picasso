@@ -105,6 +105,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .sizes{display:flex;align-items:center;gap:12px;padding:4px 16px 0;max-width:620px;width:100%;margin:0 auto;font-size:14px;font-weight:700}
 .sizes label{flex:none;min-width:5.5em}
 .sizes input{flex:1;height:44px;accent-color:#ffd23f;cursor:pointer}
+.emode{flex:none;display:grid;grid-template-columns:auto auto;border:2px solid #0e0804;border-radius:14px;overflow:hidden;background:var(--choco2)}
+.emode button{min-height:40px;padding:0 10px;border:0;background:transparent;color:var(--on-choco);font:700 13px var(--f-b);white-space:nowrap}
+.emode button[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
 .dotw{width:38px;height:38px;flex:none;display:grid;place-items:center}
 
 /* 결과 */
@@ -272,6 +275,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
   <p class="hint" id="hint"></p>
   <div class="sizes">
     <label for="size" id="sizeLbl"></label>
+    <div class="emode" id="eMode" role="group" hidden><button data-m="layer" data-i="eLayer"></button><button data-m="all" data-i="eAll"></button></div>
     <input type="range" id="size" min="0.008" max="0.07" step="0.001">
     <span class="dotw" aria-hidden="true"><span class="dot" id="sizeDot"></span></span>
   </div>
@@ -441,7 +445,7 @@ ko:{title:'바나나피카소',tag:'보고, 돌리고, 똑같이 칠하기',hero
   byeH:'게임을 종료했어요',byeP:'창은 직접 닫아 주세요. 또 놀러 오세요!',time:'시간',submit:'제출',front:'정면으로 되돌리기',
   refAria:'참고 바나나. 끌면 두 바나나가 함께 돌아가요',paintAria:'칠할 바나나',ref:'참고 바나나',paintHere:'여기에 칠하기',graded:'채점 결과',mine:'내 그림',theirs:'친구 그림',
   hintTouch:'바나나를 문질러 칠하기 · 빈 곳을 끌어 돌리기 · 두 손가락으로 확대·이동',hintMouse:'바나나 위를 끌어 칠하기 · 빈 곳을 끌어 돌리기 · 오른쪽 끌기로 이동 · 휠로 확대',
-  brush:'붓',eraser:'지우개',undo:'한 번 되돌리기',undoAll:'모두 되돌리기',bSize:'붓 굵기',eSize:'지우개 크기',
+  brush:'붓',eraser:'지우개',undo:'한 번 되돌리기',undoAll:'모두 되돌리기',bSize:'붓 굵기',eSize:'지우개 크기',eLayer:'한 겹씩',eAll:'전부',eModeL:'지우는 방식',
   newBest:'새 기록!',friend:'친구의 결과',rTime:'걸린 시간',rFill:'반점 채움',rOut:'밖으로 칠함',keyOk:'맞게 칠함',keyMiss:'놓친 곳',keyOut:'밖으로 칠함',
   viewHelp:'끌어서 돌리기 · 두 손가락이나 오른쪽 끌기로 옮기기',zin:'확대',zout:'축소',cmpMine:'내 그림 보기',cmpTheirs:'친구 그림 보기',cmpGrade:'채점 결과 보기',
   msg:['완벽해요! 100% 달성','거의 완벽해요. 청록색 놓친 곳만 채우면 100%예요.','좋아요. 바나나를 돌려 뒷면 반점도 찾아보세요.','반점을 꼼꼼히, 밖으로 넘치지 않게 칠해 보세요.'],
@@ -455,7 +459,7 @@ en:{title:'Banana Picasso',tag:'Look, spin, paint it the same',heroAria:'A slowl
   byeH:'Thanks for playing',byeP:'You can close this window now. Come back anytime!',time:'Time',submit:'Submit',front:'Reset view',
   refAria:'Reference banana. Drag to spin both bananas',paintAria:'Banana to paint',ref:'Reference',paintHere:'Paint here',graded:'Graded',mine:'My painting',theirs:'Their painting',
   hintTouch:'Rub the banana to paint · drag empty space to spin · two fingers to zoom & move',hintMouse:'Drag on the banana to paint · drag empty space to spin · right-drag to move · wheel to zoom',
-  brush:'Brush',eraser:'Eraser',undo:'Undo',undoAll:'Undo all',bSize:'Brush size',eSize:'Eraser size',
+  brush:'Brush',eraser:'Eraser',undo:'Undo',undoAll:'Undo all',bSize:'Brush size',eSize:'Eraser size',eLayer:'One coat',eAll:'All',eModeL:'Erase mode',
   newBest:'New best!',friend:"Friend's result",rTime:'Time',rFill:'Spots filled',rOut:'Outside',keyOk:'Correct',keyMiss:'Missed',keyOut:'Outside',
   viewHelp:'Drag to spin · two fingers or right-drag to move',zin:'Zoom in',zout:'Zoom out',cmpMine:'Show my painting',cmpTheirs:'Show their painting',cmpGrade:'Show grading',
   msg:['Perfect! 100%!','So close. Fill the teal spots you missed for 100%.','Nice. Spin the banana and look for spots on the back.','Paint the spots carefully and stay inside the lines.'],
@@ -469,7 +473,7 @@ ja:{title:'バナナピカソ',tag:'見て、回して、そっくりに塗ろ�
   byeH:'遊んでくれてありがとう',byeP:'このウィンドウは閉じてください。またね!',time:'タイム',submit:'提出',front:'正面に戻す',
   refAria:'お手本のバナナ。ドラッグで2本いっしょに回ります',paintAria:'塗るバナナ',ref:'お手本',paintHere:'ここに塗る',graded:'採点結果',mine:'わたしの絵',theirs:'友だちの絵',
   hintTouch:'バナナをなぞって塗る・空いた所をドラッグで回転・2本指で拡大と移動',hintMouse:'バナナの上をドラッグで塗る・空いた所をドラッグで回転・右ドラッグで移動・ホイールで拡大',
-  brush:'筆',eraser:'消しゴム',undo:'1つ戻す',undoAll:'全部戻す',bSize:'筆の太さ',eSize:'消しゴムの大きさ',
+  brush:'筆',eraser:'消しゴム',undo:'1つ戻す',undoAll:'全部戻す',bSize:'筆の太さ',eSize:'消しゴムの大きさ',eLayer:'1層ずつ',eAll:'全部',eModeL:'消し方',
   newBest:'自己ベスト!',friend:'友だちの結果',rTime:'タイム',rFill:'斑点の塗り',rOut:'はみ出し',keyOk:'正解',keyMiss:'塗り残し',keyOut:'はみ出し',
   viewHelp:'ドラッグで回転・2本指か右ドラッグで移動',zin:'拡大',zout:'縮小',cmpMine:'自分の絵を見る',cmpTheirs:'友だちの絵を見る',cmpGrade:'採点結果を見る',
   msg:['パーフェクト!100%達成','あと少し。青緑の塗り残しを埋めれば100%。','いいね。バナナを回して裏の斑点も探そう。','斑点をていねいに、はみ出さないように塗ろう。'],
@@ -483,7 +487,7 @@ zh:{title:'香蕉毕加索',tag:'看一看、转一转、照着涂',heroAria:'�
   byeH:'感谢游玩',byeP:'请自行关闭窗口。欢迎再来!',time:'时间',submit:'提交',front:'回到正面',
   refAria:'参考香蕉。拖动可让两根香蕉一起旋转',paintAria:'要涂的香蕉',ref:'参考香蕉',paintHere:'在这里涂',graded:'评分结果',mine:'我的作品',theirs:'好友的作品',
   hintTouch:'在香蕉上涂抹 · 拖动空白处旋转 · 双指缩放和移动',hintMouse:'在香蕉上拖动来涂 · 拖动空白处旋转 · 右键拖动移动 · 滚轮缩放',
-  brush:'画笔',eraser:'橡皮擦',undo:'撤销一步',undoAll:'全部撤销',bSize:'画笔粗细',eSize:'橡皮擦大小',
+  brush:'画笔',eraser:'橡皮擦',undo:'撤销一步',undoAll:'全部撤销',bSize:'画笔粗细',eSize:'橡皮擦大小',eLayer:'逐层',eAll:'全部',eModeL:'擦除方式',
   newBest:'新纪录!',friend:'好友的结果',rTime:'用时',rFill:'斑点覆盖',rOut:'涂出界',keyOk:'正确',keyMiss:'漏涂',keyOut:'涂出界',
   viewHelp:'拖动旋转 · 双指或右键拖动来移动',zin:'放大',zout:'缩小',cmpMine:'看我的作品',cmpTheirs:'看好友的作品',cmpGrade:'看评分结果',
   msg:['完美!达成 100%','差一点!补上青色的漏涂处就是 100%。','不错。转动香蕉,找找背面的斑点。','仔细涂斑点,别涂到外面。'],
@@ -494,9 +498,9 @@ zh:{title:'香蕉毕加索',tag:'看一看、转一转、照着涂',heroAria:'�
 const LANGS=['ko','en','ja','zh'],HL={ko:'ko',en:'en',ja:'ja',zh:'zh-CN'};
 
 // 설정과 기록
-let cfg={lv:1,lang:null,bs:.028,es:.045};try{Object.assign(cfg,JSON.parse(localStorage.getItem('banana-cfg')||'{}'))}catch(x){}
+let cfg={lv:1,lang:null,bs:.028,es:.045,em:'layer'};try{Object.assign(cfg,JSON.parse(localStorage.getItem('banana-cfg')||'{}'))}catch(x){}
 if(!LANGS.includes(cfg.lang)){const n=(navigator.language||'').slice(0,2).toLowerCase();cfg.lang=LANGS.includes(n)?n:'en'}
-cfg.bs=+cfg.bs||.028;cfg.es=+cfg.es||.045;
+cfg.bs=+cfg.bs||.028;cfg.es=+cfg.es||.045;if(cfg.em!=='all')cfg.em='layer';
 const T=k=>{const d=L[cfg.lang];return k in d?d[k]:L.ko[k]};
 const saveCfg=()=>{try{localStorage.setItem('banana-cfg',JSON.stringify(cfg))}catch(x){}};
 const getBest=lv=>{try{return JSON.parse(localStorage.getItem('banana3d-best-'+lv)||'null')}catch(x){return null}};
@@ -536,7 +540,18 @@ let hasPaint=false,S={seed:0,lv:1,t0:null,tEnd:null,done:false,res:null,shared:f
 const curSize=()=>tool==='erase'?cfg.es:cfg.bs;
 // 붓질 한 번은 반투명한 한 겹으로 쌓여서, 덧칠할수록 진해짐
 const COAT=.5,strokeC=mk(TW,TH),kx=strokeC.getContext('2d');let dc=px,live=false;
+// 한 겹 지우기: 붓질 한 겹(COAT)만큼 벗겨냄. 1-a' = (1-a)/(1-COAT)
+let peel=null;
+function peelApply(){
+  if(!peel||!peel.r)return;let [x0,y0,x1,y1]=peel.r;peel.r=null;
+  x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(TW,Math.ceil(x1));y1=Math.min(TH,Math.ceil(y1));const w=x1-x0,h=y1-y0;if(w<=0||h<=0)return;
+  const m=kx.getImageData(x0,y0,w,h).data,B=peel.base.data,out=px.createImageData(w,h),o=out.data;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,j=((y0+y)*TW+x0+x)*4,a=B[j+3];o[i]=B[j];o[i+1]=B[j+1];o[i+2]=B[j+2];
+    const k=m[i+3]/255,pa=Math.max(0,255-(255-a)/(1-COAT));const v=Math.round(a-(a-pa)*k);o[i+3]=v<24?0:v}
+  px.putImageData(out,x0,y0);
+}
 function compose(){
+  peelApply();
   sx.globalCompositeOperation='source-over';sx.drawImage(base,0,0);
   if(showCmp&&cmpC)sx.drawImage(cmpC,0,0);
   else{tx.globalCompositeOperation='copy';tx.drawImage(paintC,0,0);if(live){tx.globalCompositeOperation='source-over';tx.globalAlpha=COAT;tx.drawImage(strokeC,0,0);tx.globalAlpha=1}tx.globalCompositeOperation='source-in';tx.fillStyle='#2b1405';tx.fillRect(0,0,TW,TH);
@@ -557,6 +572,9 @@ function ui(){
   $('hT').textContent=fmt(S.t0==null?0:(S.tEnd??performance.now())-S.t0);
   const s=curSize(),inp=$('size');if(Math.abs(+inp.value-s)>1e-6)inp.value=s;
   $('sizeLbl').textContent=T(tool==='erase'?'eSize':'bSize');
+  // 지우개일 때는 이름표 자리에 지우는 방식 선택이 나옴
+  const er=tool==='erase';$('sizeLbl').hidden=er;$('eMode').hidden=!er;inp.setAttribute('aria-label',T(er?'eSize':'bSize'));$('eMode').setAttribute('aria-label',T('eModeL'));
+  document.querySelectorAll('#eMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===cfg.em));
   const d=Math.round(6+(s-.008)/.062*26);$('sizeDot').style.width=$('sizeDot').style.height=d+'px';
 }
 function tick(){ui();if(S.t0!=null&&!S.done)requestAnimationFrame(tick)}
@@ -598,7 +616,8 @@ $('toTitle').onclick=()=>{clearShare();show('title')};
 // 칠하기
 function stamp(u,v){
   const s=curSize(),t=Math.min(.99,Math.max(.01,u)),ru=s*pu(t),rv=s*pv(t),cx=u*TW,cy=v*TH;
-  for(const o of OFFS){dc.beginPath();dc.ellipse(cx,cy+o,ru,rv,0,0,Math.PI*2);dc.fill()}
+  for(const o of OFFS){dc.beginPath();dc.ellipse(cx,cy+o,ru,rv,0,0,Math.PI*2);dc.fill();
+    if(peel){const r=[cx-ru-2,cy+o-rv-2,cx+ru+2,cy+o+rv+2];peel.r=peel.r?[Math.min(peel.r[0],r[0]),Math.min(peel.r[1],r[1]),Math.max(peel.r[2],r[2]),Math.max(peel.r[3],r[3])]:r}}
 }
 function line(a,b){
   const du=b[0]-a[0];let dv=b[1]-a[1];if(dv>.5)dv-=1;if(dv<-.5)dv+=1;
@@ -618,7 +637,7 @@ function panBy(dx,dy,cv){const r=cv.getBoundingClientRect(),wpp=2*zf*fitZ(VR)*TA
 const P=new Map();let mode=null,stroke=null,g=null,last=null,space=false;
 function paintTo(x,y){const p=hit(x,y);if(p){stroke.last?line(stroke.last,p):stamp(p[0],p[1])}stroke.last=p}
 function commit(){if(live){px.globalCompositeOperation='source-over';px.globalAlpha=COAT;px.drawImage(strokeC,0,0);px.globalAlpha=1;live=false;kx.clearRect(0,0,TW,TH)}}
-function cancelStroke(){if(mode==='p'&&stroke){live=false;kx.clearRect(0,0,TW,TH);px.putImageData(undoSt.pop(),0,0);hasPaint=painted();if(stroke.first)S.t0=null;stroke=null;compose();ui()}ringOff()}
+function cancelStroke(){if(mode==='p'&&stroke){live=false;peel=null;kx.clearRect(0,0,TW,TH);px.putImageData(undoSt.pop(),0,0);hasPaint=painted();if(stroke.first)S.t0=null;stroke=null;compose();ui()}ringOff()}
 function down(e,canPaint){
   const cv=e.currentTarget;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
   P.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -630,7 +649,8 @@ function down(e,canPaint){
   if(!canPaint||S.done||space||!hit(e.clientX,e.clientY)){mode='r';cv.style.cursor='grabbing';ringOff();return}
   mode='p';undoSt.push(px.getImageData(0,0,TW,TH));if(undoSt.length>20)undoSt.shift();
   stroke={last:null,first:S.t0==null};if(S.t0==null){S.t0=performance.now();tick()}
-  if(tool==='erase'){dc=px;px.globalCompositeOperation='destination-out'}else{dc=kx;kx.clearRect(0,0,TW,TH);live=true}dc.fillStyle='#4a2a10';
+  if(tool==='erase'&&cfg.em==='layer'){dc=kx;kx.clearRect(0,0,TW,TH);peel={base:px.getImageData(0,0,TW,TH),r:null}}
+  else if(tool==='erase'){dc=px;px.globalCompositeOperation='destination-out'}else{dc=kx;kx.clearRect(0,0,TW,TH);live=true}dc.fillStyle='#4a2a10';
   if(tool!=='erase')hasPaint=true;paintTo(e.clientX,e.clientY);compose();ringAt(e.clientX,e.clientY);ui();
 }
 function move(e,canPaint){
@@ -647,7 +667,7 @@ function move(e,canPaint){
 }
 function up(e){
   P.delete(e.pointerId);
-  if(!P.size){if(mode==='p'){commit();compose();if(tool==='erase')hasPaint=painted()}stroke=null;mode=null;e.currentTarget.style.cursor='';if(e.pointerType!=='mouse')ringOff();ui()}
+  if(!P.size){if(mode==='p'){commit();compose();if(peel){peel=null;kx.clearRect(0,0,TW,TH)}if(tool==='erase')hasPaint=painted()}stroke=null;mode=null;e.currentTarget.style.cursor='';if(e.pointerType!=='mouse')ringOff();ui()}
   else if(mode==='g')mode='w';
 }
 for(const [cv,canPaint] of [[VL.cv,false],[VR.cv,true]]){
@@ -664,6 +684,7 @@ addEventListener('keydown',e=>{if(scr!=='game'||S.done)return;
   else if(e.key==='b'||e.key==='B'){tool='brush';ui()}else if(e.key==='e'||e.key==='E'){tool='erase';ui()}});
 addEventListener('keyup',e=>{if(e.code==='Space')space=false});
 
+$('eMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.em=b.dataset.m;saveCfg();ui()};
 $('tB').onclick=()=>{tool='brush';ui()};$('tE').onclick=()=>{tool='erase';ui()};
 $('size').oninput=e=>{const v=+e.target.value;if(tool==='erase')cfg.es=v;else cfg.bs=v;ui()};
 $('size').onchange=saveCfg;
