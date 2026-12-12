@@ -520,10 +520,12 @@ const zoomBy=f=>{zf=clamp(zf*f,.15,1.25);apply()};
 // 상태
 let hasPaint=false,S={seed:0,lv:1,t0:null,tEnd:null,done:false,res:null,shared:false,url:null},spots=[],truth,ero,dil,sid,undoSt=[],showCmp=false,cmpC=null,tool='brush',scr='title';
 const curSize=()=>tool==='erase'?cfg.es:cfg.bs;
+// 붓질 한 번은 반투명한 한 겹으로 쌓여서, 덧칠할수록 진해짐
+const COAT=.5,strokeC=mk(TW,TH),kx=strokeC.getContext('2d');let dc=px,live=false;
 function compose(){
   sx.globalCompositeOperation='source-over';sx.drawImage(base,0,0);
   if(showCmp&&cmpC)sx.drawImage(cmpC,0,0);
-  else{tx.globalCompositeOperation='copy';tx.drawImage(paintC,0,0);tx.globalCompositeOperation='source-in';tx.fillStyle='#4a2a0e';tx.fillRect(0,0,TW,TH);
+  else{tx.globalCompositeOperation='copy';tx.drawImage(paintC,0,0);if(live){tx.globalCompositeOperation='source-over';tx.globalAlpha=COAT;tx.drawImage(strokeC,0,0);tx.globalAlpha=1}tx.globalCompositeOperation='source-in';tx.fillStyle='#2b1405';tx.fillRect(0,0,TW,TH);
     sx.globalCompositeOperation='multiply';sx.drawImage(tintC,0,0);sx.globalCompositeOperation='source-over'}
   showT.needsUpdate=true;dirty=true;
 }
@@ -580,7 +582,7 @@ $('toTitle').onclick=()=>{clearShare();show('title')};
 // 칠하기
 function stamp(u,v){
   const s=curSize(),t=Math.min(.99,Math.max(.01,u)),ru=s*pu(t),rv=s*pv(t),cx=u*TW,cy=v*TH;
-  for(const o of OFFS){px.beginPath();px.ellipse(cx,cy+o,ru,rv,0,0,Math.PI*2);px.fill()}
+  for(const o of OFFS){dc.beginPath();dc.ellipse(cx,cy+o,ru,rv,0,0,Math.PI*2);dc.fill()}
 }
 function line(a,b){
   const du=b[0]-a[0];let dv=b[1]-a[1];if(dv>.5)dv-=1;if(dv<-.5)dv+=1;
@@ -599,7 +601,8 @@ function panBy(dx,dy,cv){const r=cv.getBoundingClientRect(),wpp=2*zf*fitZ(VR)*TA
 
 const P=new Map();let mode=null,stroke=null,g=null,last=null,space=false;
 function paintTo(x,y){const p=hit(x,y);if(p){stroke.last?line(stroke.last,p):stamp(p[0],p[1])}stroke.last=p}
-function cancelStroke(){if(mode==='p'&&stroke){px.putImageData(undoSt.pop(),0,0);hasPaint=painted();if(stroke.first)S.t0=null;stroke=null;compose();ui()}ringOff()}
+function commit(){if(live){px.globalCompositeOperation='source-over';px.globalAlpha=COAT;px.drawImage(strokeC,0,0);px.globalAlpha=1;live=false;kx.clearRect(0,0,TW,TH)}}
+function cancelStroke(){if(mode==='p'&&stroke){live=false;kx.clearRect(0,0,TW,TH);px.putImageData(undoSt.pop(),0,0);hasPaint=painted();if(stroke.first)S.t0=null;stroke=null;compose();ui()}ringOff()}
 function down(e,canPaint){
   const cv=e.currentTarget;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
   P.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -611,7 +614,7 @@ function down(e,canPaint){
   if(!canPaint||S.done||space||!hit(e.clientX,e.clientY)){mode='r';cv.style.cursor='grabbing';ringOff();return}
   mode='p';undoSt.push(px.getImageData(0,0,TW,TH));if(undoSt.length>20)undoSt.shift();
   stroke={last:null,first:S.t0==null};if(S.t0==null){S.t0=performance.now();tick()}
-  px.globalCompositeOperation=tool==='erase'?'destination-out':'source-over';px.fillStyle='#4a2a10';
+  if(tool==='erase'){dc=px;px.globalCompositeOperation='destination-out'}else{dc=kx;kx.clearRect(0,0,TW,TH);live=true}dc.fillStyle='#4a2a10';
   if(tool!=='erase')hasPaint=true;paintTo(e.clientX,e.clientY);compose();ringAt(e.clientX,e.clientY);ui();
 }
 function move(e,canPaint){
@@ -628,7 +631,7 @@ function move(e,canPaint){
 }
 function up(e){
   P.delete(e.pointerId);
-  if(!P.size){if(mode==='p'&&tool==='erase')hasPaint=painted();stroke=null;mode=null;e.currentTarget.style.cursor='';if(e.pointerType!=='mouse')ringOff();ui()}
+  if(!P.size){if(mode==='p'){commit();compose();if(tool==='erase')hasPaint=painted()}stroke=null;mode=null;e.currentTarget.style.cursor='';if(e.pointerType!=='mouse')ringOff();ui()}
   else if(mode==='g')mode='w';
 }
 for(const [cv,canPaint] of [[VL.cv,false],[VR.cv,true]]){
@@ -659,7 +662,7 @@ $('cmp').onclick=()=>{showCmp=!showCmp;compose();resultText()};
 // 채점
 function grade(){
   const d=px.getImageData(0,0,TW,TH).data;let ct=0,cp=0,op=0,area=0;const out=new ImageData(TW,TH),o=out.data;
-  for(let p=0;p<TW*TH;p++){const Pp=d[p*4+3]>127,k=p*4;if(truth[p])area++;
+  for(let p=0;p<TW*TH;p++){const Pp=d[p*4+3]>20,k=p*4;if(truth[p])area++;
     if(ero[p]){ct++;if(Pp){cp++;o[k]=74;o[k+1]=42;o[k+2]=16;o[k+3]=255}else{o[k]=0;o[k+1]=168;o[k+2]=173;o[k+3]=255}}
     else if(!dil[p]){if(Pp){op++;o[k]=229;o[k+1]=50;o[k+2]=42;o[k+3]=255}}
     else if(Pp){o[k]=74;o[k+1]=42;o[k+2]=16;o[k+3]=255}}
@@ -701,7 +704,7 @@ async function zip(u8,un){const s=new Blob([u8]).stream().pipeThrough(un?new Dec
 async function makeUrl(){
   const c=mk(MW,MH),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(paintC,0,0,MW,MH);
   const d=x.getImageData(0,0,MW,MH).data,bits=new Uint8Array(MW*MH/8);
-  for(let p=0;p<MW*MH;p++)if(d[p*4+3]>100)bits[p>>3]|=1<<(p&7);
+  for(let p=0;p<MW*MH;p++)if(d[p*4+3]>40)bits[p>>3]|=1<<(p&7);
   let body=bits,z=0;if(window.CompressionStream)try{const c2=await zip(bits);if(c2.length<bits.length){body=c2;z=1}}catch(x){}
   const all=new Uint8Array(HDR+body.length),v=new DataView(all.buffer),r=S.res;
   v.setUint8(0,1);v.setUint8(1,S.lv|z<<4);v.setUint32(2,S.seed>>>0);v.setUint16(6,Math.round(r.acc*10));
@@ -716,7 +719,7 @@ async function openShared(str){
   const c=mk(MW,MH),x=c.getContext('2d'),id=x.createImageData(MW,MH);
   for(let p=0;p<MW*MH;p++)if(bits[p>>3]>>(p&7)&1){id.data[p*4]=74;id.data[p*4+1]=42;id.data[p*4+2]=16;id.data[p*4+3]=255}
   x.putImageData(id,0,0);px.imageSmoothingEnabled=true;px.drawImage(c,0,0,TW,TH);
-  const d=px.getImageData(0,0,TW,TH);for(let i=3;i<d.data.length;i+=4)d.data[i]=d.data[i]>127?255:0;px.putImageData(d,0,0);
+  const d=px.getImageData(0,0,TW,TH);for(let i=3;i<d.data.length;i+=4)d.data[i]=d.data[i]>127?190:0;px.putImageData(d,0,0);
   grade();
   S.shared=true;S.t0=0;S.tEnd=v.getUint32(8);
   S.res={acc:v.getUint16(6)/10,ms:S.tEnd,fill:v.getUint16(12)/10,out:v.getUint16(14)/10,nb:false};
