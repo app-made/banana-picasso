@@ -1,0 +1,19 @@
+{
+  "name": "바나나피카소",
+  "short_name": "바나나피카소",
+  "description": "3D 바나나의 반점을 보고 360도 돌려 가며 똑같이 칠해 정확도와 시간을 겨루는 게임",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffd23f",
+  "theme_color": "#ffd23f",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
